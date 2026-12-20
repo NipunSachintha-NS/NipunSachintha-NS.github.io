@@ -1,0 +1,234 @@
+import {
+  FaBook,
+  FaCar,
+  FaCarSide,
+  FaClock,
+  FaFilePdf,
+  FaHeadset,
+  FaMagnifyingGlass,
+  FaMoneyBill1Wave,
+  FaMountainSun,
+  FaRobot,
+  FaSitemap,
+  FaUserGraduate,
+} from 'react-icons/fa6'
+import customerSupportShot from '../assets/projects/customer-support-agent.webp'
+import knowledgeBaseShot from '../assets/projects/knowledge-base-bot.webp'
+import type { Project, ProjectCategory } from '../types'
+
+const GH = 'https://github.com/NipunSachintha-NS'
+
+export const categoryLabels: Record<ProjectCategory, string> = {
+  ai: 'AI & Agents',
+  fullstack: 'Full-Stack',
+  frontend: 'Frontend',
+  research: 'Research',
+}
+
+/**
+ * Projects, strongest first. `featured` projects are listed before the rest.
+ *
+ * Every field except title / tagline / description / categories / tech / icon / links is optional
+ * and only rendered when present — add `role`, `challenge`, `image` or `links.demo` as you have them.
+ * Screenshots go in src/assets/projects/ and are imported like the ones below.
+ */
+export const projects: Project[] = [
+  {
+    slug: 'yala-safari',
+    title: 'Yala Safari Booking & Operations Platform',
+    tagline:
+      'Full-stack booking platform and owner ERP for a jeep-safari operator at Yala National Park, with an AI safari assistant.',
+    description:
+      'Guests can browse safari packages, book a jeep online, look up their reservation and chat with an AI naturalist guide. The owner gets a private ERP dashboard to manage bookings, the jeep fleet, customer inquiries and package pricing.',
+    categories: ['fullstack', 'ai'],
+    featured: true,
+    problem:
+      'Guests need a simple way to explore safari packages and reserve a jeep, while the operator needs one place to manage bookings, the fleet, inquiries and pricing.',
+    solution:
+      'A monorepo of three independently deployable services: a React web app (guest portal and ERP suite), a Laravel REST API secured with Sanctum tokens, and a FastAPI + LangChain AI assistant, with path-filtered CI on GitHub Actions.',
+    features: [
+      'Safari packages with live pricing',
+      'Online jeep booking with a unique reference (e.g. LYS-2026-AB12C) and booking lookup',
+      'AI safari assistant that answers wildlife, gate and pricing questions and detects booking intent to pre-fill checkout',
+      'Rule-based fallback replies when no OpenAI key is configured',
+      'Owner ERP dashboard: confirm bookings, assign jeeps, manage the fleet and edit package prices',
+      'Secure staff authentication with Laravel Sanctum',
+    ],
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Laravel', 'Sanctum', 'FastAPI', 'LangChain', 'OpenAI API', 'MySQL / SQLite', 'GitHub Actions'],
+    icon: FaMountainSun,
+    links: { repo: `${GH}/Yala-Safari` },
+  },
+  {
+    slug: 'ai-customer-support-agent',
+    title: 'Autonomous AI Customer Support Agent',
+    tagline:
+      'A tool-calling support agent that tracks and updates orders, searches a policy knowledge base and streams answers in real time.',
+    description:
+      'An AI customer-support assistant for a demo electronics store. It looks up and cancels orders in a live database, answers policy questions using RAG over a ChromaDB knowledge base, escalates issues as support tickets and streams its responses token-by-token to a React chat interface.',
+    categories: ['ai', 'fullstack'],
+    featured: true,
+    features: [
+      'Real-time token streaming with Server-Sent Events (FastAPI)',
+      'LangGraph ReAct agent with tool calling and checkpointed conversation memory',
+      'Database tools for order lookup, cancellation and support tickets (SQLAlchemy + SQLite)',
+      'RAG knowledge base for returns, warranty and shipping policies (ChromaDB + OpenAI embeddings)',
+      'Guardrails: PII redaction and prompt-injection / jailbreak defence',
+      'Dockerised backend with LangSmith tracing',
+    ],
+    tech: ['Python', 'FastAPI', 'LangGraph', 'OpenAI API', 'ChromaDB', 'SQLAlchemy', 'React', 'Tailwind CSS', 'Docker'],
+    image: customerSupportShot,
+    imageAlt: 'Chat interface of the TechGear AI support agent answering a customer',
+    icon: FaHeadset,
+    links: { repo: `${GH}/Smart-Customer-Support-Agent` },
+  },
+  {
+    slug: 'knowledge-base-bot',
+    title: 'Knowledge Base Bot (RAG)',
+    tagline: 'Upload a PDF and ask questions — answers are grounded in the document using retrieval-augmented generation.',
+    description:
+      'A document question-answering assistant. Uploaded PDFs are split into chunks, embedded with OpenAI embeddings and stored in a local ChromaDB vector store. A LangChain (LCEL) pipeline retrieves the most relevant chunks and GPT-4o-mini answers strictly from that context.',
+    categories: ['ai'],
+    featured: true,
+    features: [
+      'PDF ingestion and chunking with RecursiveCharacterTextSplitter',
+      'Embeddings with text-embedding-3-small, stored in a local ChromaDB vector store',
+      'RAG pipeline built with LangChain Expression Language (LCEL)',
+      'Strict system prompting so answers come only from the uploaded document',
+      'Streamlit interface with API-key configuration and file upload',
+    ],
+    tech: ['Python', 'LangChain', 'OpenAI API', 'ChromaDB', 'Streamlit'],
+    image: knowledgeBaseShot,
+    imageAlt: 'Knowledge Base Bot answering a question about a company policy PDF',
+    icon: FaFilePdf,
+    links: { repo: `${GH}/Knowledge-Base-Bot` },
+  },
+  {
+    slug: 'langgraph-ai-agent',
+    title: 'Tool-Using AI Agent',
+    tagline: 'A LangGraph agent that decides when to search the web or call a live weather API to answer a question.',
+    description:
+      'Built as a LangGraph state graph: an LLM node bound to tools and a tool node, connected by a conditional edge that loops until the model has what it needs. DuckDuckGo web search and the OpenWeatherMap API are integrated as tools.',
+    categories: ['ai'],
+    featured: true,
+    features: [
+      'Custom LangGraph StateGraph with agent and tool nodes',
+      'Conditional routing — the model decides whether to call a tool or finish',
+      'External tools: DuckDuckGo search and OpenWeatherMap',
+      'Streamed, step-by-step agent output',
+    ],
+    tech: ['Python', 'LangGraph', 'LangChain', 'OpenAI API', 'OpenWeatherMap API'],
+    icon: FaRobot,
+    links: { repo: `${GH}/Langgraph-AI-Agent` },
+  },
+  {
+    slug: 'v-care',
+    title: 'V-Care',
+    tagline: 'Vehicle care and service management application.',
+    description:
+      'A web-based system for vehicle maintenance that lets users find garages, book services and manage spare-parts inventory, with real-time location and emergency contacts for added convenience.',
+    categories: ['frontend'],
+    featured: true,
+    features: [
+      'Find garages',
+      'Book vehicle services',
+      'Spare-parts inventory management',
+      'Real-time location and emergency contacts',
+    ],
+    tech: ['React', 'Vite', 'Tailwind CSS'],
+    icon: FaCarSide,
+    links: {}, // TODO: add repo / demo link
+  },
+  {
+    slug: 'currency-note-recognition',
+    title: 'Sri Lankan Currency Note Recognition',
+    tagline: 'Deep-learning research on recognising Sri Lankan currency notes in low-light conditions.',
+    description:
+      'A research project applying deep learning and computer vision to recognise Sri Lankan currency notes from images captured in low-light conditions.',
+    categories: ['research', 'ai'],
+    featured: true,
+    tech: ['Python', 'Deep Learning', 'TensorFlow / Keras', 'OpenCV'],
+    icon: FaMoneyBill1Wave,
+    links: {}, // TODO: add paper, poster or repository link if public
+  },
+  {
+    slug: 'multi-agent-customer-support',
+    title: 'Multi-Agent Customer Support System',
+    tagline: 'A router sends each customer message to the right specialist agent — orders, policy or escalation.',
+    description:
+      'A structured intent router built with a LangGraph StateGraph classifies each message and hands it to a specialist ReAct agent: an orders agent with database lookup and cancellation tools, a policy agent backed by RAG, and an escalation agent that files support tickets.',
+    categories: ['ai', 'fullstack'],
+    features: [
+      'Structured-output intent router across specialist agents',
+      'Tool-equipped agents for orders, policies and ticket escalation',
+      'RAG engine for store policies and a guardrails module',
+      'FastAPI backend, React frontend and Docker setup',
+    ],
+    tech: ['Python', 'LangGraph', 'OpenAI API', 'FastAPI', 'ChromaDB', 'SQLAlchemy', 'React', 'Docker'],
+    icon: FaSitemap,
+    links: { repo: `${GH}/Multi-Agent-Customer-Support-System` },
+  },
+  {
+    slug: 'research-agent',
+    title: 'Research Agent',
+    tagline: 'A ReAct agent that researches a topic on the web and writes a structured report in English or Sinhala.',
+    description:
+      'A research-analyst agent built with LangGraph’s prebuilt ReAct agent and GPT-4o-mini. It searches the web with DuckDuckGo, analyses multiple sources and produces a well-structured report in English or Sinhala.',
+    categories: ['ai'],
+    tech: ['Python', 'LangGraph', 'LangChain', 'OpenAI API', 'DuckDuckGo Search'],
+    icon: FaMagnifyingGlass,
+    links: { repo: `${GH}/Research-Agent` },
+  },
+  {
+    slug: 'quick-quota',
+    title: 'Quick Quota — Screen Time Monitor',
+    tagline: 'Application for monitoring and managing digital consumption.',
+    description:
+      'A Windows application with an intuitive interface for monitoring and managing digital consumption, featuring screen-time tracking, parental controls, time goals and cross-platform integration.',
+    categories: ['fullstack'],
+    type: 'Group',
+    role: 'Developed the frontend.',
+    features: ['Screen-time tracking', 'Parental controls', 'Time goals', 'Cross-platform integration'],
+    tech: ['React.js', 'Django', 'MongoDB'],
+    icon: FaClock,
+    links: { repo: `${GH}/Quick-Quota-Web-Application` },
+  },
+  {
+    slug: 'library-management-system',
+    title: 'Library Management System',
+    tagline: 'Web-based system for managing books and library members.',
+    description:
+      'A web-based system for managing a library. Users can add, delete and edit books, and create and manage user profiles.',
+    categories: ['fullstack'],
+    type: 'Group',
+    role: 'Developed the frontend interface and implemented backend user authentication and user management.',
+    features: ['Book catalogue management (add, edit, delete)', 'User profiles', 'User authentication'],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+    icon: FaBook,
+    links: { repo: `${GH}/E-Libro` },
+  },
+  {
+    slug: 'student-management-system',
+    title: 'Student Management System',
+    tagline: 'Web application for managing students, courses, enrolments and payments.',
+    description:
+      'A web-based application to efficiently manage student data, with full CRUD operations for students, teachers, courses, batches, enrolments and payments.',
+    categories: ['fullstack'],
+    type: 'Individual',
+    features: ['CRUD for students, teachers, courses and batches', 'Enrolment management', 'Payment records'],
+    tech: ['React.js', 'Laravel', 'MySQL'],
+    icon: FaUserGraduate,
+    links: { repo: `${GH}/Student-Management-System-Laravel` },
+  },
+  {
+    slug: 'car-selling-site',
+    title: 'Car Selling Site',
+    tagline: 'Company website for showcasing available vehicles and services.',
+    description:
+      'A car-selling website for a company to showcase available vehicles and provide detailed information about the business and the services it offers.',
+    categories: ['frontend'],
+    type: 'Individual',
+    tech: ['React.js', 'Tailwind CSS'],
+    icon: FaCar,
+    links: { repo: `${GH}/Car-Selling-Site` },
+  },
+]
