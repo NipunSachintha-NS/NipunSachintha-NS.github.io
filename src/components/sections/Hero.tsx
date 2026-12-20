@@ -8,7 +8,7 @@ export function Hero() {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-20 lg:pt-24"
+      className="relative isolate flex min-h-svh items-center overflow-hidden pt-32 pb-20 sm:pt-36 lg:pt-24"
     >
       {/* Decorative background */}
       <div
@@ -74,7 +74,8 @@ export function Hero() {
 
 function HeroPortrait() {
   return (
-    <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-sm lg:max-w-md">
+    // Stacked layout (below lg): photo first, then the intro text
+    <div className="relative order-first mx-auto w-full max-w-[19rem] sm:max-w-sm lg:order-none lg:max-w-md">
       <div className="relative aspect-square">
         {/* Decorative outer ring */}
         <div aria-hidden className="absolute -inset-4 rounded-full border border-dashed border-main/30" />
