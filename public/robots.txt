@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nipunsachintha-ns.github.io/sitemap.xml
