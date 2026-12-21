@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { FaArrowUpRightFromSquare, FaCheck, FaFileLines, FaGithub, FaLock, FaXmark } from 'react-icons/fa6'
 import { categoryLabels } from '../../data/projects'
 import { buttonStyles, chipStyles } from '../../lib/styles'
-import type { Project } from '../../types'
+import type { ImageCredit, Project } from '../../types'
 import { ProjectCover } from './ProjectCover'
 
 type ProjectModalProps = {
@@ -61,6 +61,7 @@ function ProjectDetails({ project, onClose }: { project: Project; onClose: () =>
         >
           <FaXmark aria-hidden />
         </button>
+        {project.imageCredit && <PhotoCredit credit={project.imageCredit} />}
       </div>
 
       <div className="p-6 sm:p-8">
@@ -137,6 +138,24 @@ function ProjectDetails({ project, onClose }: { project: Project; onClose: () =>
         </div>
       </div>
     </div>
+  )
+}
+
+/** Attribution for licensed cover photos (e.g. Creative Commons) */
+function PhotoCredit({ credit }: { credit: ImageCredit }) {
+  const linkClass = 'underline decoration-white/40 underline-offset-2 hover:text-main'
+  return (
+    <p className="absolute bottom-2 left-3 rounded-md bg-night/80 px-2 py-1 text-[0.7rem] text-white/80 backdrop-blur">
+      {credit.label ?? 'Photo'}:{' '}
+      <a href={credit.source} target="_blank" rel="noreferrer" className={linkClass}>
+        {credit.author}
+      </a>{' '}
+      ·{' '}
+      <a href={credit.licenseUrl} target="_blank" rel="noreferrer license" className={linkClass}>
+        {credit.license}
+      </a>
+      {credit.changes && <> · {credit.changes}</>}
+    </p>
   )
 }
 

@@ -13,7 +13,8 @@ export function ProjectCover({ project, className }: { project: Project; classNa
         alt={project.imageAlt ?? `Screenshot of ${project.title}`}
         loading="lazy"
         decoding="async"
-        className={cn('h-full w-full object-cover object-top', className)}
+        style={{ objectPosition: project.imagePosition ?? 'top' }}
+        className={cn('h-full w-full object-cover', className)}
       />
     )
   }

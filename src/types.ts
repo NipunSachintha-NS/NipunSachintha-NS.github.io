@@ -37,6 +37,18 @@ export type TimelineEntry = {
 
 export type ProjectCategory = 'ai' | 'fullstack' | 'frontend' | 'research'
 
+export type ImageCredit = {
+  /** Lead-in text, e.g. 'Hero photo' when the photo appears inside a screenshot; defaults to 'Photo' */
+  label?: string
+  author: string
+  /** Page where the original photo is published */
+  source: string
+  license: string
+  licenseUrl: string
+  /** Changes made to the original, e.g. 'cropped' */
+  changes?: string
+}
+
 export type Project = {
   slug: string
   title: string
@@ -56,6 +68,10 @@ export type Project = {
   tech: string[]
   image?: string
   imageAlt?: string
+  /** CSS object-position for the cover; defaults to 'top' (right for screenshots) */
+  imagePosition?: string
+  /** Attribution for photos that need it, shown on the case study */
+  imageCredit?: ImageCredit
   icon: IconType
   links: {
     repo?: string
