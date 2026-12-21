@@ -9,8 +9,15 @@ import {
   FaMountainSun,
   FaUserGraduate,
 } from 'react-icons/fa6'
+import carSellingShot from '../assets/projects/car-selling-platform.webp'
+import currencyNoteCover from '../assets/projects/currency-note-recognition.webp'
 import customerSupportShot from '../assets/projects/customer-support-agent.webp'
-import knowledgeBaseShot from '../assets/projects/knowledge-base-bot.webp'
+import knowledgeBaseCover from '../assets/projects/knowledge-base-bot.webp'
+import libraryShot from '../assets/projects/library-management-system.webp'
+import quickQuotaShot from '../assets/projects/quick-quota.webp'
+import researchAgentCover from '../assets/projects/research-agent.webp'
+import studentManagementShot from '../assets/projects/student-management-system.webp'
+import yalaSafariShot from '../assets/projects/yala-safari.webp'
 import type { Project, ProjectCategory } from '../types'
 
 const GH = 'https://github.com/NipunSachintha-NS'
@@ -27,7 +34,9 @@ export const categoryLabels: Record<ProjectCategory, string> = {
  *
  * Every field except title / tagline / description / categories / tech / icon / links is optional
  * and only rendered when present — add `role`, `challenge`, `image` or `links.demo` as you have them.
- * Screenshots go in src/assets/projects/ and are imported like the ones below.
+ * Screenshots go in src/assets/projects/ (16:10 works best) and are imported like the ones below.
+ * `imagePosition` picks which part of the image the wide case-study banner shows (default: top).
+ * Photos that need attribution (e.g. Creative Commons) take an `imageCredit`.
  */
 export const projects: Project[] = [
   {
@@ -48,8 +57,10 @@ export const projects: Project[] = [
       'Dockerised backend with LangSmith tracing',
     ],
     tech: ['Python', 'FastAPI', 'LangGraph', 'OpenAI API', 'ChromaDB', 'SQLAlchemy', 'React', 'Tailwind CSS', 'Docker'],
+    // Laptop photo: Alejandro Escamilla, Unsplash (CC0) via Wikimedia Commons — File:Man_typing_on_laptop_(Unsplash).jpg
     image: customerSupportShot,
-    imageAlt: 'Chat interface of the TechGear AI support agent answering a customer',
+    imageAlt: 'Chat interface of the TechGear AI support agent on a laptop, answering a customer',
+    imagePosition: '50% 15%',
     icon: FaHeadset,
     links: { repo: `${GH}/Smart-Customer-Support-Agent` },
   },
@@ -75,6 +86,19 @@ export const projects: Project[] = [
       'Secure staff authentication with Laravel Sanctum',
     ],
     tech: ['React', 'Vite', 'Tailwind CSS', 'Laravel', 'Sanctum', 'FastAPI', 'LangChain', 'OpenAI API', 'MySQL / SQLite', 'GitHub Actions'],
+    // Laptop photo: Kari Shea, Unsplash (CC0) via Wikimedia Commons — File:Grand_Rapids,_United_States_(Unsplash).jpg
+    image: yalaSafariShot,
+    imageAlt: 'Yala Safari home page on a laptop: "Witness the Wild Spirit of Yala." with booking buttons over a leopard photo',
+    imagePosition: '50% 15%',
+    // The home page hero uses this Creative Commons photo, so the screenshot keeps its credit
+    imageCredit: {
+      label: 'Hero photo',
+      author: 'Senthi Aathavan Senthilverl',
+      source: 'https://commons.wikimedia.org/wiki/File:Sri_Lankan_leopard_(Panthera_pardus_kotiya).jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      changes: 'cropped and darkened',
+    },
     icon: FaMountainSun,
     links: { repo: `${GH}/Yala-Safari` },
   },
@@ -101,6 +125,10 @@ export const projects: Project[] = [
       'Sanctum token auth, staff-only API, rate limiting and PHPUnit feature tests',
     ],
     tech: ['Next.js', 'Laravel', 'TypeScript', 'Tailwind CSS', 'React', 'Laravel Sanctum', 'PayHere', 'SQLite / MySQL', 'PHPUnit'],
+    // Laptop photo: Simon Hattinga Verschure, Unsplash (CC0) via Wikimedia Commons — File:Typing_on_a_laptop_(Unsplash).jpg
+    image: carSellingShot,
+    imageAlt: 'AutoMart home page on a laptop: "Find your car. Buy it online." with car search and body-type shortcuts',
+    imagePosition: '50% 10%',
     icon: FaCar,
     links: { repo: `${GH}/Car-Selling-Platform` },
   },
@@ -115,6 +143,18 @@ export const projects: Project[] = [
     role: 'Developed the frontend.',
     features: ['Screen-time tracking', 'Parental controls', 'Time goals', 'Cross-platform integration'],
     tech: ['React.js', 'Django', 'MongoDB'],
+    image: quickQuotaShot,
+    imageAlt: 'Quick Quota home page on an Asus Vivobook laptop',
+    imagePosition: '50% 5%',
+    // The laptop photo is CC BY-SA, so it is credited on the case study
+    imageCredit: {
+      label: 'Laptop photo',
+      author: 'Gannu03',
+      source: 'https://commons.wikimedia.org/wiki/File:Asus_vivobook_S15_i9.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      changes: 'cropped, screenshot added to the screen',
+    },
     icon: FaClock,
     links: { repo: `${GH}/Quick-Quota-Web-Application` },
   },
@@ -127,6 +167,10 @@ export const projects: Project[] = [
     categories: ['fullstack'],
     features: ['CRUD for students, teachers, courses and batches', 'Enrolment management', 'Payment records'],
     tech: ['React.js', 'Laravel', 'MySQL'],
+    // Laptop photo: Pineapple Supply Co., Unsplash (CC0) via Wikimedia Commons — File:Workspace_1_(Unsplash).jpg
+    image: studentManagementShot,
+    imageAlt: 'Student Management System home dashboard on a laptop, with student, teacher and course totals',
+    imagePosition: '50% 37%',
     icon: FaUserGraduate,
     links: { repo: `${GH}/Student-Management-System-Laravel` },
   },
@@ -140,6 +184,10 @@ export const projects: Project[] = [
     role: 'Developed the frontend interface and implemented backend user authentication and user management.',
     features: ['Book catalogue management (add, edit, delete)', 'User profiles', 'User authentication'],
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+    // Laptop photo: Norbert Levajsics, Unsplash (CC0) via Wikimedia Commons — File:Laptop_on_a_neat_desk_(Unsplash).jpg
+    image: libraryShot,
+    imageAlt: 'E-Libro home page on a laptop: "Home to your personal e-library"',
+    imagePosition: '50% 12%',
     icon: FaBook,
     links: { repo: `${GH}/E-Libro` },
   },
@@ -158,8 +206,10 @@ export const projects: Project[] = [
       'Streamlit interface with API-key configuration and file upload',
     ],
     tech: ['Python', 'LangChain', 'OpenAI API', 'ChromaDB', 'Streamlit'],
-    image: knowledgeBaseShot,
-    imageAlt: 'Knowledge Base Bot answering a question about a company policy PDF',
+    // Photo: Bram Naus, Unsplash (CC0) via Wikimedia Commons — File:MacBook_Pro_2016_(Unsplash).jpg
+    image: knowledgeBaseCover,
+    imageAlt: 'Laptop on a wooden desk showing a document, next to a notepad and pen',
+    imagePosition: '50% 15%',
     icon: FaFilePdf,
     links: { repo: `${GH}/Knowledge-Base-Bot` },
   },
@@ -171,6 +221,9 @@ export const projects: Project[] = [
       'A research project applying deep learning and computer vision to recognise Sri Lankan currency notes from images captured in low-light conditions.',
     categories: ['research', 'ai'],
     tech: ['Python', 'Deep Learning', 'TensorFlow / Keras', 'OpenCV'],
+    image: currencyNoteCover,
+    imageAlt: 'Illustration: a currency note photographed in low light is enhanced and recognised by a CNN',
+    imagePosition: '50% 45%',
     icon: FaMoneyBill1Wave,
     links: {}, // TODO: add paper, poster or repository link if public
   },
@@ -182,6 +235,10 @@ export const projects: Project[] = [
       'A research-analyst agent built with LangGraph’s prebuilt ReAct agent and GPT-4o-mini. It searches the web with DuckDuckGo, analyses multiple sources and produces a well-structured report in English or Sinhala.',
     categories: ['ai'],
     tech: ['Python', 'LangGraph', 'LangChain', 'OpenAI API', 'DuckDuckGo Search'],
+    // Photo: Carlos Muza, Unsplash (CC0) via Wikimedia Commons — File:Statistics_on_a_laptop_(Unsplash).jpg
+    image: researchAgentCover,
+    imageAlt: 'Laptop showing a report dashboard with charts and statistics',
+    imagePosition: '50% 10%',
     icon: FaMagnifyingGlass,
     links: { repo: `${GH}/Research-Agent` },
   },
