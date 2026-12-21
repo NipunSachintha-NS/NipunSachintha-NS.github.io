@@ -13,7 +13,10 @@ import { SectionHeading } from '../ui/SectionHeading'
 type Filter = 'all' | ProjectCategory
 
 const INITIAL_COUNT = 6
-const filters: Filter[] = ['all', 'ai', 'fullstack', 'frontend', 'research']
+// Only offer a filter when at least one project is in that category
+const filters = (['all', 'ai', 'fullstack', 'frontend', 'research'] as Filter[]).filter(
+  (f) => f === 'all' || projects.some((p) => p.categories.includes(f)),
+)
 const PROJECT_PARAM = 'project'
 
 /** Keep the open project in the URL (?project=slug) so a case study can be shared directly. */
