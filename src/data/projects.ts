@@ -11,11 +11,11 @@ import {
 } from 'react-icons/fa6'
 import carSellingShot from '../assets/projects/car-selling-platform.webp'
 import currencyNoteCover from '../assets/projects/currency-note-recognition.webp'
-import customerSupportShot from '../assets/projects/customer-support-agent.webp'
 import libraryShot from '../assets/projects/library-management-system.webp'
 import neoCover from '../assets/projects/neo-pdf-toolkit.webp'
 import quickQuotaShot from '../assets/projects/quick-quota.webp'
 import researchAgentCover from '../assets/projects/research-agent.webp'
+import resolveAiShot from '../assets/projects/resolveai-support-platform.webp'
 import studentManagementShot from '../assets/projects/student-management-system.webp'
 import yalaSafariShot from '../assets/projects/yala-safari.webp'
 import type { Project, ProjectCategory } from '../types'
@@ -40,29 +40,36 @@ export const categoryLabels: Record<ProjectCategory, string> = {
  */
 export const projects: Project[] = [
   {
-    slug: 'ai-customer-support-agent',
-    title: 'Autonomous AI Customer Support Agent',
+    slug: 'resolveai-support-platform',
+    title: 'ResolveAI — AI-Powered Customer Support Platform',
     tagline:
-      'A tool-calling support agent that tracks and updates orders, searches a policy knowledge base and streams answers in real time.',
+      'Multi-tenant support platform where AI answers customers from help articles, then sorts tickets and drafts replies for agents.',
     description:
-      'An AI customer-support assistant for a demo electronics store. It looks up and cancels orders in a live database, answers policy questions using RAG over a ChromaDB knowledge base, escalates issues as support tickets and streams its responses token-by-token to a React chat interface.',
+      'A full-stack customer support platform that many companies can share. Customers ask questions in a help center and get AI answers from the company’s own articles. When a question needs a person it becomes a ticket: AI suggests its category, priority and team and drafts a reply, and a support agent checks it and sends it.',
     categories: ['ai', 'fullstack'],
     featured: true,
+    problem:
+      'Support teams answer the same questions again and again, while every new ticket has to be read, sorted and answered by hand.',
+    solution:
+      'A NestJS API and Next.js app where a RAG help assistant answers from published articles, and AI triage and reply drafts speed up agents — with a person reviewing every AI reply before it is sent.',
     features: [
-      'Real-time token streaming with Server-Sent Events (FastAPI)',
-      'LangGraph ReAct agent with tool calling and checkpointed conversation memory',
-      'Database tools for order lookup, cancellation and support tickets (SQLAlchemy + SQLite)',
-      'RAG knowledge base for returns, warranty and shipping policies (ChromaDB + OpenAI embeddings)',
-      'Guardrails: PII redaction and prompt-injection / jailbreak defence',
-      'Dockerised backend with LangSmith tracing',
+      'AI help assistant that answers from published articles (RAG), shows its sources and streams the answer; if the articles don’t cover a question, it offers a ticket',
+      'AI ticket triage: suggested category, priority, team and a one-line summary, without overwriting staff choices',
+      'AI reply drafts from the knowledge base and summaries of long conversations — nothing is sent without an agent',
+      'Knowledge base written in Markdown or imported from Markdown, text and PDF files, indexed by a BullMQ pipeline',
+      'Hybrid search that merges keyword and vector (pgvector) results with reciprocal rank fusion',
+      'Tickets with statuses, priorities, teams, assignment, internal notes and full history; live notifications over WebSockets',
+      'Multi-tenant workspaces with Admin, Manager, Agent and Customer roles, an audit log and an analytics dashboard',
+      'Short-lived JWTs with rotating refresh tokens, Argon2id passwords and Google sign-in for customers',
+      'Docker production stack behind Caddy; GitHub Actions runs lint, type checks, tests and a production smoke test',
     ],
-    tech: ['Python', 'FastAPI', 'LangGraph', 'OpenAI API', 'ChromaDB', 'SQLAlchemy', 'React', 'Tailwind CSS', 'Docker'],
+    tech: ['Next.js', 'NestJS', 'TypeScript', 'OpenAI API', 'PostgreSQL + pgvector', 'Prisma', 'Redis + BullMQ', 'Socket.IO', 'Tailwind CSS', 'Docker', 'GitHub Actions'],
     // Laptop photo: Alejandro Escamilla, Unsplash (CC0) via Wikimedia Commons — File:Man_typing_on_laptop_(Unsplash).jpg
-    image: customerSupportShot,
-    imageAlt: 'Chat interface of the TechGear AI support agent on a laptop, answering a customer',
-    imagePosition: '50% 15%',
+    image: resolveAiShot,
+    imageAlt: 'ResolveAI landing page on a laptop: "Your docs already know the answer." above an AI-triaged support ticket',
+    imagePosition: '50% 12%',
     icon: FaHeadset,
-    links: { repo: `${GH}/Smart-Customer-Support-Agent` },
+    links: {}, // Repository is private — add `repo: ${GH}/AI-Powered-Customer-Support-Platform` once it is public
   },
   {
     slug: 'yala-safari',
