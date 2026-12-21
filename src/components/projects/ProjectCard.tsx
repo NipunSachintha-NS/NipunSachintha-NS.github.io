@@ -1,4 +1,4 @@
-import { FaArrowRight, FaArrowUpRightFromSquare, FaGithub, FaStar } from 'react-icons/fa6'
+import { FaArrowRight, FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6'
 import { categoryLabels } from '../../data/projects'
 import { chipStyles } from '../../lib/styles'
 import type { Project } from '../../types'
@@ -32,12 +32,6 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
             View details <FaArrowRight className="text-xs" />
           </span>
         </span>
-        {project.featured && (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-night/85 px-3 py-1 text-xs font-bold text-main backdrop-blur">
-            <FaStar aria-hidden className="text-[0.65rem]" />
-            Featured
-          </span>
-        )}
       </button>
 
       <div className="flex flex-1 flex-col p-6">
