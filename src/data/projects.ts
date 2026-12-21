@@ -12,8 +12,8 @@ import {
 import carSellingShot from '../assets/projects/car-selling-platform.webp'
 import currencyNoteCover from '../assets/projects/currency-note-recognition.webp'
 import customerSupportShot from '../assets/projects/customer-support-agent.webp'
-import knowledgeBaseCover from '../assets/projects/knowledge-base-bot.webp'
 import libraryShot from '../assets/projects/library-management-system.webp'
+import neoCover from '../assets/projects/neo-pdf-toolkit.webp'
 import quickQuotaShot from '../assets/projects/quick-quota.webp'
 import researchAgentCover from '../assets/projects/research-agent.webp'
 import studentManagementShot from '../assets/projects/student-management-system.webp'
@@ -192,26 +192,32 @@ export const projects: Project[] = [
     links: { repo: `${GH}/E-Libro` },
   },
   {
-    slug: 'knowledge-base-bot',
-    title: 'Knowledge Base Bot (RAG)',
-    tagline: 'Upload a PDF and ask questions — answers are grounded in the document using retrieval-augmented generation.',
+    slug: 'neo-pdf-toolkit',
+    title: 'NEO — All-in-One PDF Toolkit',
+    tagline:
+      'PDF toolkit web app that converts, merges, edits and crops PDFs right in the browser, behind secure user accounts.',
     description:
-      'A document question-answering assistant. Uploaded PDFs are split into chunks, embedded with OpenAI embeddings and stored in a local ChromaDB vector store. A LangChain (LCEL) pipeline retrieves the most relevant chunks and GPT-4o-mini answers strictly from that context.',
-    categories: ['ai'],
+      'A web app that brings everyday PDF tasks into one place: converting to and from Office formats and images, merging, editing, cropping and adding page numbers. Every tool runs in the browser, so documents are never uploaded to a server, while a NestJS API handles sign-up, login and sessions.',
+    categories: ['fullstack'],
+    problem:
+      'Everyday PDF jobs usually mean a different website for each task, and uploading private documents to every one of them.',
+    solution:
+      'One Next.js app where each tool processes files in the browser with pdf-lib, PDF.js and Office-format libraries, backed by a NestJS API for accounts.',
     features: [
-      'PDF ingestion and chunking with RecursiveCharacterTextSplitter',
-      'Embeddings with text-embedding-3-small, stored in a local ChromaDB vector store',
-      'RAG pipeline built with LangChain Expression Language (LCEL)',
-      'Strict system prompting so answers come only from the uploaded document',
-      'Streamlit interface with API-key configuration and file upload',
+      'Word, PowerPoint, Excel and JPG to PDF, and PDF back to Word, PowerPoint, Excel and JPG',
+      'Merge PDFs, and combine several images into one PDF, ordered by drag and drop',
+      'Edit PDFs (add text, draw, highlight, white-out), crop pages and add page numbers, with live page previews',
+      'Sign-up and login: scrypt-hashed passwords, hashed session tokens and 7-day HTTP-only cookies',
+      'Every tool page needs login by default: logged-out visitors are sent to the login page',
+      'Accounts stored in SQLite with Node’s built-in node:sqlite',
     ],
-    tech: ['Python', 'LangChain', 'OpenAI API', 'ChromaDB', 'Streamlit'],
-    // Photo: Bram Naus, Unsplash (CC0) via Wikimedia Commons — File:MacBook_Pro_2016_(Unsplash).jpg
-    image: knowledgeBaseCover,
-    imageAlt: 'Laptop on a wooden desk showing a document, next to a notepad and pen',
-    imagePosition: '50% 15%',
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'SQLite', 'pdf-lib', 'PDF.js', 'Vitest'],
+    // Laptop photo: Kari Shea, Unsplash (CC0) via Wikimedia Commons — File:Laptop_and_books_(Unsplash).jpg
+    image: neoCover,
+    imageAlt: 'NEO home page on a laptop: "All-in-One PDF Toolkit — Fast, Free & Simple" above PDF tool categories',
+    imagePosition: '50% 5%',
     icon: FaFilePdf,
-    links: { repo: `${GH}/Knowledge-Base-Bot` },
+    links: {}, // Repository is private — add `repo` here if it is made public
   },
   {
     slug: 'currency-note-recognition',
