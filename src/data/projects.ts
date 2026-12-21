@@ -79,15 +79,30 @@ export const projects: Project[] = [
     links: { repo: `${GH}/Yala-Safari` },
   },
   {
-    slug: 'car-selling-site',
-    title: 'Car Selling Site',
-    tagline: 'Company website for showcasing available vehicles and services.',
+    slug: 'car-selling-platform',
+    title: 'AutoMart — Car Selling Platform',
+    tagline:
+      'Full-stack car showroom platform with online card checkout, a staff dashboard and an AI showroom assistant.',
     description:
-      'A car-selling website for a company to showcase available vehicles and provide detailed information about the business and the services it offers.',
-    categories: ['frontend'],
-    tech: ['React.js', 'Tailwind CSS'],
+      'A full-stack web platform for a car showroom in Sri Lanka. Customers browse inspected cars, filter the stock, chat with an AI showroom assistant, book viewings and buy a car online by card. Staff manage cars, photos, customer inquiries and card orders from their own dashboard.',
+    categories: ['fullstack', 'ai'],
+    featured: true,
+    problem:
+      'A showroom needs buyers to find and buy cars online, while staff need one place to manage stock, photos, inquiries and card orders.',
+    solution:
+      'A Next.js frontend backed by a Laravel REST API secured with Sanctum tokens, with PayHere card checkout, Google sign-in and a showroom assistant that answers from the live stock.',
+    features: [
+      'Inventory search by brand, body type, fuel, transmission and budget',
+      'Car pages with photo gallery, full specs, viewing bookings and a WhatsApp enquiry button',
+      'AI showroom assistant that answers from live stock, understands Singlish and compares cars (rule-based, no external API)',
+      'Customer accounts with email or Google sign-in and password reset',
+      'PayHere card checkout: paid orders mark the car Sold, and unpaid orders hold it for 15 minutes',
+      'Staff dashboard for cars, photos, inquiries (New → Contacted → Closed) and card orders',
+      'Sanctum token auth, staff-only API, rate limiting and PHPUnit feature tests',
+    ],
+    tech: ['Next.js', 'Laravel', 'TypeScript', 'Tailwind CSS', 'React', 'Laravel Sanctum', 'PayHere', 'SQLite / MySQL', 'PHPUnit'],
     icon: FaCar,
-    links: { repo: `${GH}/Car-Selling-Site` },
+    links: { repo: `${GH}/Car-Selling-Platform` },
   },
   {
     slug: 'quick-quota',
