@@ -69,5 +69,4 @@ export type Service = {
   title: string
   description: string
   icon: IconType
-  tech: string[]
 }

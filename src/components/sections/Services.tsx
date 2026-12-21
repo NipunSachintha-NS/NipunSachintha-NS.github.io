@@ -1,6 +1,6 @@
 import { FaArrowRight } from 'react-icons/fa6'
 import { services } from '../../data/services'
-import { buttonStyles, chipStyles } from '../../lib/styles'
+import { buttonStyles } from '../../lib/styles'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
@@ -28,13 +28,6 @@ export function Services() {
                     <Icon aria-hidden className="text-6xl text-main" />
                     <h3 className="mt-6 text-xl font-extrabold">{service.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-white/70">{service.description}</p>
-                    <ul className="mt-auto flex flex-wrap justify-center gap-2 pt-6" aria-label="Technologies">
-                      {service.tech.map((tech) => (
-                        <li key={tech} className={chipStyles}>
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
                   </article>
                 </Reveal>
               </li>
