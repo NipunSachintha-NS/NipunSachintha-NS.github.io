@@ -66,7 +66,6 @@ function ProjectDetails({ project, onClose }: { project: Project; onClose: () =>
       <div className="p-6 sm:p-8">
         <p className="text-xs font-bold tracking-widest text-main uppercase">
           {project.categories.map((c) => categoryLabels[c]).join(' · ')}
-          {project.type && <span className="text-white/60"> · {project.type} project</span>}
         </p>
         <h2 id="project-dialog-title" className="mt-2 text-3xl leading-tight font-extrabold">
           {project.title}

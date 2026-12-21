@@ -46,7 +46,6 @@ export type Project = {
   description: string
   categories: ProjectCategory[]
   featured?: boolean
-  type?: 'Individual' | 'Group' | 'Research'
   /** What you personally did — shown as "My role" */
   role?: string
   problem?: string

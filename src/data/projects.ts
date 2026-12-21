@@ -185,7 +185,6 @@ export const projects: Project[] = [
     description:
       'A Windows application with an intuitive interface for monitoring and managing digital consumption, featuring screen-time tracking, parental controls, time goals and cross-platform integration.',
     categories: ['fullstack'],
-    type: 'Group',
     role: 'Developed the frontend.',
     features: ['Screen-time tracking', 'Parental controls', 'Time goals', 'Cross-platform integration'],
     tech: ['React.js', 'Django', 'MongoDB'],
@@ -199,7 +198,6 @@ export const projects: Project[] = [
     description:
       'A web-based system for managing a library. Users can add, delete and edit books, and create and manage user profiles.',
     categories: ['fullstack'],
-    type: 'Group',
     role: 'Developed the frontend interface and implemented backend user authentication and user management.',
     features: ['Book catalogue management (add, edit, delete)', 'User profiles', 'User authentication'],
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
@@ -213,7 +211,6 @@ export const projects: Project[] = [
     description:
       'A web-based application to efficiently manage student data, with full CRUD operations for students, teachers, courses, batches, enrolments and payments.',
     categories: ['fullstack'],
-    type: 'Individual',
     features: ['CRUD for students, teachers, courses and batches', 'Enrolment management', 'Payment records'],
     tech: ['React.js', 'Laravel', 'MySQL'],
     icon: FaUserGraduate,
@@ -226,7 +223,6 @@ export const projects: Project[] = [
     description:
       'A car-selling website for a company to showcase available vehicles and provide detailed information about the business and the services it offers.',
     categories: ['frontend'],
-    type: 'Individual',
     tech: ['React.js', 'Tailwind CSS'],
     icon: FaCar,
     links: { repo: `${GH}/Car-Selling-Site` },
