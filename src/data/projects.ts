@@ -69,7 +69,7 @@ export const projects: Project[] = [
     imageAlt: 'ResolveAI landing page on a laptop: "Your docs already know the answer." above an AI-triaged support ticket',
     imagePosition: '50% 12%',
     icon: FaHeadset,
-    links: {}, // Repository is private — add `repo: ${GH}/AI-Powered-Customer-Support-Platform` once it is public
+    links: { repo: `${GH}/AI-Powered-Customer-Support-Platform` },
   },
   {
     slug: 'yala-safari',
