@@ -182,6 +182,37 @@ export const projects: Project[] = [
     links: { repo: `${GH}/Student-Management-System-Laravel` },
   },
   {
+    slug: 'neo-pdf-toolkit',
+    title: 'NEO — All-in-One PDF Toolkit',
+    tagline:
+      'PDF toolkit web app with 23 tools to convert, edit, organize, secure and optimize PDFs right in the browser, behind secure user accounts.',
+    description:
+      'A full-stack web app that puts 23 PDF tools in one place: converting to and from Office formats and images, merging, splitting and organizing pages, editing, password protection, watermarks, redaction, compression, repair and OCR. Every tool runs in the browser, so documents are never uploaded to a server, while a NestJS API handles sign-up, login and sessions.',
+    categories: ['fullstack'],
+    problem:
+      'Everyday PDF jobs usually mean a different website for each task, and uploading private documents to every one of them.',
+    solution:
+      'One Next.js app where each tool processes files in the browser with pdf-lib, PDF.js, Tesseract.js and Office-format libraries, backed by a NestJS API for accounts.',
+    features: [
+      'Word, PowerPoint, Excel and JPG to PDF, and PDF back to Word, PowerPoint, Excel and JPG',
+      'Merge PDFs, split them by page ranges, chosen pages or every N pages, and reorder, rotate or delete pages from several PDFs by dragging thumbnails',
+      'Edit PDFs (add text, drawings, highlights, white-out and images), rotate and crop pages, and add page numbers',
+      'Password protection with AES-256 encryption and print and copy permissions, and unlocking PDFs when you know the password',
+      'Text or image watermarks in 9 positions or tiled across the page, with text in any language, including Sinhala',
+      'Real redaction: find words or draw boxes, and the page is flattened so the hidden text is removed from the file',
+      'Compression in three levels, and repair that rebuilds damaged PDFs or saves each readable page as an image',
+      'OCR in 13 languages that makes scanned PDFs searchable, and Scan to PDF from the camera with a document filter',
+      'Every tool needs an account: scrypt-hashed passwords, 7-day HTTP-only session cookies and accounts stored in SQLite',
+    ],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'SQLite', 'pdf-lib', 'PDF.js', 'Tesseract.js', 'Vitest'],
+    // Laptop photo: Kari Shea, Unsplash (CC0) via Wikimedia Commons — File:Laptop_and_books_(Unsplash).jpg
+    image: neoCover,
+    imageAlt: 'NEO home page on a laptop: "All-in-One PDF Toolkit — Fast, Free & Simple" above PDF tool categories',
+    imagePosition: '50% 5%',
+    icon: FaFilePdf,
+    links: { repo: `${GH}/NEO` },
+  },
+  {
     slug: 'library-management-system',
     title: 'Library Management System',
     tagline: 'Web-based system for managing books and library members.',
@@ -197,34 +228,6 @@ export const projects: Project[] = [
     imagePosition: '50% 12%',
     icon: FaBook,
     links: { repo: `${GH}/E-Libro` },
-  },
-  {
-    slug: 'neo-pdf-toolkit',
-    title: 'NEO — All-in-One PDF Toolkit',
-    tagline:
-      'PDF toolkit web app that converts, merges, edits and crops PDFs right in the browser, behind secure user accounts.',
-    description:
-      'A web app that brings everyday PDF tasks into one place: converting to and from Office formats and images, merging, editing, cropping and adding page numbers. Every tool runs in the browser, so documents are never uploaded to a server, while a NestJS API handles sign-up, login and sessions.',
-    categories: ['fullstack'],
-    problem:
-      'Everyday PDF jobs usually mean a different website for each task, and uploading private documents to every one of them.',
-    solution:
-      'One Next.js app where each tool processes files in the browser with pdf-lib, PDF.js and Office-format libraries, backed by a NestJS API for accounts.',
-    features: [
-      'Word, PowerPoint, Excel and JPG to PDF, and PDF back to Word, PowerPoint, Excel and JPG',
-      'Merge PDFs, and combine several images into one PDF, ordered by drag and drop',
-      'Edit PDFs (add text, draw, highlight, white-out), crop pages and add page numbers, with live page previews',
-      'Sign-up and login: scrypt-hashed passwords, hashed session tokens and 7-day HTTP-only cookies',
-      'Every tool page needs login by default: logged-out visitors are sent to the login page',
-      'Accounts stored in SQLite with Node’s built-in node:sqlite',
-    ],
-    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'SQLite', 'pdf-lib', 'PDF.js', 'Vitest'],
-    // Laptop photo: Kari Shea, Unsplash (CC0) via Wikimedia Commons — File:Laptop_and_books_(Unsplash).jpg
-    image: neoCover,
-    imageAlt: 'NEO home page on a laptop: "All-in-One PDF Toolkit — Fast, Free & Simple" above PDF tool categories',
-    imagePosition: '50% 5%',
-    icon: FaFilePdf,
-    links: {}, // Repository is private — add `repo` here if it is made public
   },
   {
     slug: 'currency-note-recognition',
