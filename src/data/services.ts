@@ -5,7 +5,7 @@ export const services: Service[] = [
   {
     title: 'Frontend Development',
     description:
-      'Responsive, accessible and fast user interfaces built with modern React tooling — from component architecture to polished UI.',
+      'Responsive, accessible and fast user interfaces built with modern React tooling, from component architecture to polished UI.',
     icon: FaCode,
   },
   {
@@ -17,7 +17,7 @@ export const services: Service[] = [
   {
     title: 'Full-Stack Applications',
     description:
-      'End-to-end web applications — from database design and APIs to the interface your users see, through to automated deployment.',
+      'End-to-end web applications, from database design and APIs to the interface your users see, through to automated deployment.',
     icon: FaLayerGroup,
   },
   {

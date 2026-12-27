@@ -51,11 +51,11 @@ export const projects: Project[] = [
     problem:
       'Support teams answer the same questions again and again, while every new ticket has to be read, sorted and answered by hand.',
     solution:
-      'A NestJS API and Next.js app where a RAG help assistant answers from published articles, and AI triage and reply drafts speed up agents — with a person reviewing every AI reply before it is sent.',
+      'A NestJS API and Next.js app where a RAG help assistant answers from published articles, and AI triage and reply drafts speed up agents, with a person reviewing every AI reply before it is sent.',
     features: [
       'AI help assistant that answers from published articles (RAG), shows its sources and streams the answer; if the articles don’t cover a question, it offers a ticket',
       'AI ticket triage: suggested category, priority, team and a one-line summary, without overwriting staff choices',
-      'AI reply drafts from the knowledge base and summaries of long conversations — nothing is sent without an agent',
+      'AI reply drafts from the knowledge base and summaries of long conversations, and nothing is sent without an agent',
       'Knowledge base written in Markdown or imported from Markdown, text and PDF files, indexed by a BullMQ pipeline',
       'Hybrid search that merges keyword and vector (pgvector) results with reciprocal rank fusion',
       'Tickets with statuses, priorities, teams, assignment, internal notes and full history; live notifications over WebSockets',

@@ -43,7 +43,7 @@ export function Services() {
                 Have a project or role in mind? <span className="text-main">Let&apos;s talk.</span>
               </h3>
               <p className="mx-auto mt-3 max-w-xl text-white/70">
-                Tell me about what you&apos;re building — I&apos;ll get back to you as soon as I can.
+                Tell me about what you&apos;re building and I&apos;ll get back to you as soon as I can.
               </p>
               <a href="#contact" className={`${buttonStyles.primary} mt-7`}>
                 Get in touch <FaArrowRight aria-hidden className="text-sm" />
