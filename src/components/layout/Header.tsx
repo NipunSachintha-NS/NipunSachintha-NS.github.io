@@ -76,7 +76,7 @@ export function Header() {
             className="hidden items-center gap-2 rounded-full border-2 border-main px-4 py-1.5 text-sm font-bold text-main transition hover:bg-main hover:text-night hover:shadow-glow sm:inline-flex"
           >
             <FaDownload aria-hidden className="text-xs" />
-            Resume
+            Download CV
           </a>
           <button
             type="button"
